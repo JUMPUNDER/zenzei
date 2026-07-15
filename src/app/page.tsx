@@ -62,7 +62,7 @@ export default function LandingPage() {
             alt=""
             fill
             priority
-            sizes="100vw"
+            sizes="(prefers-color-scheme: dark) 0px, 100vw"
             className="landing-hero-photo -z-10 object-cover object-center"
           />
           <div className="mx-auto grid max-w-[1536px] gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(560px,1.05fr)] lg:gap-6 lg:px-10 lg:py-7">
