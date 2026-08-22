@@ -2,7 +2,7 @@
   "name": "zenzei",
   "version": "0.1.0",
   "private": true,
-  "description": "A calm, agent-native 2025 U.S. federal tax alpha.",
+  "description": "A warm, agent-native 2025 U.S. federal tax alpha that turns source documents into an inspectable return.",
   "license": "MIT",
   "engines": {
     "node": ">=20.17.0"

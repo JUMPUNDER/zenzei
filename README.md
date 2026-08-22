@@ -5,7 +5,7 @@
 <h1 align="center">Zenzei</h1>
 
 <p align="center">
-  A calm, agent-native 2025 U.S. federal tax alpha.
+  A warm, agent-native 2025 U.S. federal tax alpha that turns source documents into an inspectable return.
 </p>
 
 Zenzei explores a future in which a tax return can take shape from the information a person already has. The alpha combines a guided manual workflow, local document extraction, a visible deterministic agent, and an inspectable calculation engine around one shared Tax Return object.
@@ -14,9 +14,28 @@ It is intentionally small, open source, and useful without an account, API key, 
 
 > Zenzei produces an educational estimate. It does not provide tax advice, prepare or file a legal tax return, or replace review by a qualified tax professional.
 
-![Zenzei landing page concept](design/concepts/landing-desktop.png)
+![Zenzei landing page](design/concepts/landing-desktop.png)
 
-_The accepted visual direction for the alpha. The product uses the same calm, source-first system across desktop and mobile._
+_The current cream-and-violet product direction: warm, source-first, and designed for the same return to work across desktop and mobile._
+
+<details>
+<summary><strong>See more current product captures</strong></summary>
+
+### Document-assisted entry
+
+![Zenzei document workflow with an inspectable W-2 suggestion](design/concepts/documents-desktop.png)
+
+### Mobile document flow
+
+<p align="center">
+  <img src="design/concepts/documents-mobile.png" alt="Zenzei document workflow on mobile" width="390" />
+</p>
+
+### Federal estimate
+
+![Zenzei federal estimate summary](design/concepts/summary-desktop.png)
+
+</details>
 
 ## Vision
 
@@ -176,7 +195,7 @@ src/
     privacy/            Shared normalization and evidence-redaction helpers
   stores/               Persistent browser store and React adapter
 public/                 Brand and product imagery
-design/concepts/        Accepted desktop and mobile visual concepts
+design/concepts/        Current desktop and mobile product captures
 docs/technical-plan.md  Architecture and verification plan
 PRODUCT.md              Product principles and scope
 DESIGN.md               Visual system and interaction rules

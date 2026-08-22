@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Zenzei",
   },
   description:
-    "A calm, open-source 2025 federal tax alpha for simple W-2 and taxable-interest returns.",
+    "A warm, open-source 2025 federal tax alpha that turns W-2 and taxable-interest documents into an inspectable return.",
   applicationName: "Zenzei",
   icons: {
     icon: "/brand/zenzei-mark.png",

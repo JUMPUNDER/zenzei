@@ -251,7 +251,7 @@ Server Components remain the default for static structure. The persistent return
 6. End-to-end manual and document-assisted return paths at desktop and mobile widths.
 7. Keyboard-only, screen-reader semantics, focus order, contrast, reduced-motion, 200-percent zoom, and no-horizontal-overflow checks.
 8. Production build, lint, typecheck, unit tests, dependency audit, and Vercel configuration review.
-9. Browser screenshots compared directly with the accepted visual concepts at their native viewport sizes, with a written fidelity ledger.
+9. Browser screenshots compared with the current design system and stored product captures at their native viewport sizes, with a written fidelity ledger.
 
 ## Implementation order
 
