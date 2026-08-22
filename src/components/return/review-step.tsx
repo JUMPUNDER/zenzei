@@ -37,10 +37,10 @@ const confirmationSections = REQUIRED_REVIEW_SECTIONS.map((id) => ({
 }));
 
 const primaryButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-sm font-medium text-on-primary outline-none transition-[background-color,transform,opacity] duration-180 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-45";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary outline-none shadow-[var(--shadow-primary-strong)] transition-[background-color,transform,opacity] duration-150 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-45 dark:shadow-none";
 
 const editLinkClass =
-  "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-primary outline-none transition-colors duration-180 hover:bg-primary-soft focus-visible:ring-4 focus-visible:ring-focus-ring";
+  "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-primary outline-none transition-colors duration-150 hover:bg-primary-soft focus-visible:ring-4 focus-visible:ring-focus-ring";
 
 function money(cents: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -103,8 +103,8 @@ function ReviewLoadingState() {
       <span className="sr-only">Loading return review</span>
       <div className="h-11 w-56 rounded-lg bg-surface-strong" />
       <div className="h-5 w-full max-w-xl rounded bg-surface-strong" />
-      <div className="h-44 rounded-[14px] bg-surface" />
-      <div className="h-64 rounded-[14px] bg-surface" />
+      <div className="h-44 rounded-[18px] bg-surface" />
+      <div className="h-64 rounded-[18px] bg-surface" />
     </div>
   );
 }
@@ -198,7 +198,7 @@ export function ReviewStep() {
   return (
     <div className="mx-auto w-full max-w-3xl text-ink">
       <header className="max-w-2xl">
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
           Review your return
         </h1>
         <p className="mt-4 text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
@@ -209,7 +209,7 @@ export function ReviewStep() {
 
       {blockers.length > 0 ? (
         <section
-          className="mt-8 rounded-[14px] bg-danger-soft p-5 sm:p-6"
+          className="mt-8 rounded-[18px] bg-danger-soft p-5 sm:p-6"
           aria-labelledby="review-items-heading"
         >
           <div className="flex items-start gap-3">
@@ -222,7 +222,7 @@ export function ReviewStep() {
             <div className="min-w-0 flex-1">
               <h2
                 id="review-items-heading"
-                className="text-balance text-lg font-semibold text-ink"
+                className="text-balance font-display text-lg font-bold text-ink"
               >
                 A few items still need attention
               </h2>
@@ -258,7 +258,7 @@ export function ReviewStep() {
           </div>
         </section>
       ) : (
-        <div className="mt-8 flex items-start gap-3 rounded-[14px] bg-success-soft p-5 sm:p-6">
+        <div className="mt-8 flex items-start gap-3 rounded-[18px] bg-success-soft p-5 sm:p-6">
           <CheckCircle
             size={24}
             className="mt-0.5 shrink-0 text-success"
@@ -277,7 +277,7 @@ export function ReviewStep() {
 
       {pendingProposals.length > 0 ? (
         <section
-          className="mt-4 rounded-[14px] bg-warning-soft p-5 sm:p-6"
+          className="mt-4 rounded-[18px] bg-warning-soft p-5 sm:p-6"
           aria-labelledby="pending-suggestions-heading"
         >
           <div className="flex items-start gap-3">
@@ -289,7 +289,7 @@ export function ReviewStep() {
             <div className="min-w-0 flex-1">
               <h2
                 id="pending-suggestions-heading"
-                className="text-lg font-semibold"
+                className="font-display text-lg font-bold tracking-[-0.01em]"
               >
                 {pendingProposals.length} agent suggestion
                 {pendingProposals.length === 1 ? " is" : "s are"} waiting
@@ -313,7 +313,7 @@ export function ReviewStep() {
         <section className="py-8" aria-labelledby="filing-heading">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="filing-heading" className="text-xl font-semibold">
+              <h2 id="filing-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
                 Filing and basic information
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -329,7 +329,7 @@ export function ReviewStep() {
               <PencilSimple size={18} aria-hidden="true" />
             </Link>
           </div>
-          <dl className="mt-5 grid gap-4 rounded-[10px] bg-surface p-4 sm:grid-cols-2 sm:p-5">
+          <dl className="mt-5 grid gap-4 rounded-[14px] bg-surface p-4 sm:grid-cols-2 sm:p-5">
             <div>
               <dt className="text-sm text-ink-tertiary">Taxpayer</dt>
               <dd className="mt-1 break-words font-medium">
@@ -354,7 +354,7 @@ export function ReviewStep() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="w2-heading" className="text-xl font-semibold">
+              <h2 id="w2-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
                 W-2 wages
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -376,7 +376,7 @@ export function ReviewStep() {
               {taxReturn.income.w2s.map((w2) => (
                 <dl
                   key={w2.id}
-                  className="grid gap-3 rounded-[10px] bg-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-6 sm:p-5"
+                  className="grid gap-3 rounded-[14px] bg-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-6 sm:p-5"
                 >
                   <div className="min-w-0">
                     <dt className="sr-only">Employer</dt>
@@ -403,7 +403,7 @@ export function ReviewStep() {
               ))}
             </div>
           ) : (
-            <p className="mt-5 rounded-[10px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
+            <p className="mt-5 rounded-[14px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
               No W-2 wages have been entered.
             </p>
           )}
@@ -415,7 +415,7 @@ export function ReviewStep() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="interest-heading" className="text-xl font-semibold">
+              <h2 id="interest-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
                 Taxable interest
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -437,7 +437,7 @@ export function ReviewStep() {
               {taxReturn.income.interest.map((interest) => (
                 <dl
                   key={interest.id}
-                  className="grid gap-3 rounded-[10px] bg-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-6 sm:p-5"
+                  className="grid gap-3 rounded-[14px] bg-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-6 sm:p-5"
                 >
                   <div className="min-w-0">
                     <dt className="sr-only">Payer</dt>
@@ -464,7 +464,7 @@ export function ReviewStep() {
               ))}
             </div>
           ) : (
-            <p className="mt-5 rounded-[10px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
+            <p className="mt-5 rounded-[14px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
               No taxable interest has been entered.
             </p>
           )}
@@ -476,7 +476,7 @@ export function ReviewStep() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="documents-heading" className="text-xl font-semibold">
+              <h2 id="documents-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
                 Source documents
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -499,7 +499,7 @@ export function ReviewStep() {
               {workspace.documents.map((document) => (
                 <li
                   key={document.id}
-                  className="grid min-h-14 grid-cols-[22px_minmax(0,1fr)] items-center gap-3 rounded-[10px] bg-surface px-4 py-3 sm:grid-cols-[22px_minmax(0,1fr)_auto]"
+                  className="grid min-h-14 grid-cols-[22px_minmax(0,1fr)] items-center gap-3 rounded-[14px] bg-surface px-4 py-3 sm:grid-cols-[22px_minmax(0,1fr)_auto]"
                 >
                   <FileText
                     size={22}
@@ -516,7 +516,7 @@ export function ReviewStep() {
               ))}
             </ul>
           ) : (
-            <p className="mt-5 rounded-[10px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
+            <p className="mt-5 rounded-[14px] bg-surface p-4 text-sm leading-6 text-ink-secondary">
               No source documents were added. Manual entries are still valid.
             </p>
           )}
@@ -528,7 +528,7 @@ export function ReviewStep() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 id="scope-heading" className="text-xl font-semibold">
+              <h2 id="scope-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
                 Supported-scope answers
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -545,7 +545,7 @@ export function ReviewStep() {
               <PencilSimple size={18} aria-hidden="true" />
             </Link>
           </div>
-          <dl className="mt-5 grid gap-x-8 gap-y-5 rounded-[10px] bg-surface p-4 sm:grid-cols-2 sm:p-5">
+          <dl className="mt-5 grid gap-x-8 gap-y-5 rounded-[14px] bg-surface p-4 sm:grid-cols-2 sm:p-5">
             <div>
               <dt className="text-sm leading-5 text-ink-tertiary">
                 Can be claimed as a dependent
@@ -586,7 +586,7 @@ export function ReviewStep() {
       </div>
 
       <section
-        className="mt-4 rounded-[14px] border border-border bg-surface p-5 sm:p-7"
+        className="mt-4 rounded-[18px] border border-border/70 bg-surface p-5 sm:p-7"
         aria-labelledby="confirm-heading"
       >
         <div className="flex items-start gap-3">
@@ -596,7 +596,7 @@ export function ReviewStep() {
             aria-hidden="true"
           />
           <div>
-            <h2 id="confirm-heading" className="text-xl font-semibold">
+            <h2 id="confirm-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
               Confirm your review
             </h2>
             <p className="mt-1 text-sm leading-6 text-ink-secondary">
@@ -611,7 +611,7 @@ export function ReviewStep() {
           {confirmationSections.map(({ id, label }) => (
             <label
               key={id}
-              className="flex min-h-12 cursor-pointer items-start gap-3 rounded-[10px] px-3 py-3 transition-colors duration-180 hover:bg-surface-strong"
+              className="flex min-h-12 cursor-pointer items-start gap-3 rounded-[12px] px-3 py-3 transition-colors duration-180 hover:bg-surface-strong"
             >
               <input
                 type="checkbox"
@@ -628,7 +628,7 @@ export function ReviewStep() {
       {message ? (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-3 rounded-[10px] bg-danger-soft p-4 text-sm leading-6 text-danger"
+          className="mt-5 flex items-start gap-3 rounded-[12px] bg-danger-soft p-4 text-sm leading-6 text-danger"
         >
           <WarningCircle
             size={20}

@@ -16,9 +16,9 @@ import {
 } from "../../lib/money-input";
 
 const inputClassName =
-  "min-h-12 w-full rounded-[10px] border border-border-strong bg-background px-4 text-base text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
+  "min-h-12 w-full rounded-[12px] border border-border-strong bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
 const currencyInputClassName =
-  "min-h-12 w-full rounded-[10px] border border-border-strong bg-background py-2 pl-9 pr-4 font-mono text-base tabular-nums text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
+  "min-h-12 w-full rounded-[12px] border border-border-strong bg-surface py-2 pl-9 pr-4 font-mono text-base tabular-nums text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
 
 interface CommonFormProps {
   filingStatus: FilingStatus | null;
@@ -189,7 +189,7 @@ function FormActions({
     <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
       <button
         type="button"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-background px-5 font-medium text-ink transition-colors hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-primary hover:bg-background focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px"
         onClick={onCancel}
       >
         <XIcon size={18} weight="regular" aria-hidden="true" />
@@ -197,7 +197,7 @@ function FormActions({
       </button>
       <button
         type="submit"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 font-medium text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 text-[15px] font-semibold text-on-primary shadow-[var(--shadow-primary-strong)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-none"
         disabled={isSaving}
       >
         <CheckIcon size={18} weight="regular" aria-hidden="true" />
@@ -281,12 +281,12 @@ export function IncomeW2Form({
 
   return (
     <form
-      className="space-y-6 rounded-[14px] bg-surface p-5 sm:p-6"
+      className="space-y-6 rounded-[18px] bg-surface p-5 sm:p-6"
       noValidate
       onSubmit={handleSubmit}
     >
       <div className="space-y-1">
-        <h3 className="text-xl font-semibold text-ink">
+        <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-ink">
           {entry ? "Edit W-2" : "Add a W-2"}
         </h3>
         <p className="text-sm leading-6 text-ink-secondary">
@@ -461,12 +461,12 @@ export function IncomeInterestForm({
 
   return (
     <form
-      className="space-y-6 rounded-[14px] bg-surface p-5 sm:p-6"
+      className="space-y-6 rounded-[18px] bg-surface p-5 sm:p-6"
       noValidate
       onSubmit={handleSubmit}
     >
       <div className="space-y-1">
-        <h3 className="text-xl font-semibold text-ink">
+        <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-ink">
           {entry ? "Edit taxable interest" : "Add taxable interest"}
         </h3>
         <p className="text-sm leading-6 text-ink-secondary">

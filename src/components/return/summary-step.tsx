@@ -23,10 +23,10 @@ import {
 import { useReturnStore } from "@/stores/return-store-context";
 
 const primaryButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-sm font-medium text-on-primary outline-none transition-[background-color,transform,opacity] duration-180 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary outline-none shadow-[var(--shadow-primary-strong)] transition-[background-color,transform,opacity] duration-150 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px dark:shadow-none";
 
 const secondaryButtonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border-strong bg-background px-6 text-sm font-medium text-ink outline-none transition-[background-color,border-color,transform] duration-180 hover:bg-surface focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border-strong bg-surface px-6 text-[15px] font-semibold text-ink outline-none transition-[background-color,border-color,transform] duration-150 hover:border-primary hover:bg-background focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
 
 const ledgerEditClass =
   "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-primary outline-none transition-colors duration-180 hover:bg-primary-soft focus-visible:ring-4 focus-visible:ring-focus-ring print:hidden";
@@ -76,9 +76,9 @@ function SummaryLoadingState() {
       role="status"
     >
       <span className="sr-only">Loading federal estimate</span>
-      <div className="h-11 w-72 rounded-lg bg-surface-strong" />
-      <div className="h-16 w-80 max-w-full rounded-lg bg-surface-strong" />
-      <div className="h-80 rounded-[14px] bg-surface" />
+      <div className="h-11 w-72 rounded-xl bg-surface-strong" />
+      <div className="h-16 w-80 max-w-full rounded-xl bg-surface-strong" />
+      <div className="h-80 rounded-[18px] bg-surface" />
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function SummaryStep() {
     return (
       <div className="mx-auto w-full max-w-3xl text-ink">
         <div className="max-w-2xl">
-          <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[44px]">
+          <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
             This summary is not ready yet
           </h1>
           <p className="mt-4 text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
@@ -137,7 +137,7 @@ export function SummaryStep() {
           </p>
         </div>
 
-        <div className="mt-8 rounded-[14px] bg-warning-soft p-5 sm:p-6">
+        <div className="mt-8 rounded-[18px] bg-warning-soft p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <WarningCircle
               size={24}
@@ -190,7 +190,7 @@ export function SummaryStep() {
   return (
     <article className="mx-auto w-full max-w-4xl text-ink print:max-w-none">
       <header className="border-b border-border pb-8 sm:pb-10">
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[46px]">
           Your federal estimate
         </h1>
         <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
@@ -290,11 +290,11 @@ export function SummaryStep() {
       </section>
 
       <section
-        className="grid gap-6 rounded-[14px] bg-surface p-5 sm:grid-cols-2 sm:p-7"
+        className="grid gap-6 rounded-[18px] bg-highlight-soft p-5 sm:grid-cols-2 sm:p-7"
         aria-labelledby="method-heading"
       >
         <div>
-          <h2 id="method-heading" className="text-xl font-semibold">
+          <h2 id="method-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
             How this was calculated
           </h2>
           <p className="mt-2 text-sm leading-6 text-ink-secondary">
@@ -320,7 +320,7 @@ export function SummaryStep() {
 
       {result.reviewWarnings.length > 0 ? (
         <section
-          className="mt-8 rounded-[14px] bg-warning-soft p-5 sm:p-6"
+          className="mt-8 rounded-[18px] bg-warning-soft p-5 sm:p-6"
           aria-labelledby="warnings-heading"
         >
           <div className="flex items-start gap-3">
@@ -330,7 +330,7 @@ export function SummaryStep() {
               aria-hidden="true"
             />
             <div>
-              <h2 id="warnings-heading" className="text-lg font-semibold">
+              <h2 id="warnings-heading" className="font-display text-lg font-bold tracking-[-0.01em]">
                 Items to review outside this estimate
               </h2>
               <ul className="mt-3 space-y-3 text-sm leading-6 text-ink-secondary">
@@ -344,27 +344,31 @@ export function SummaryStep() {
       ) : null}
 
       <section className="mt-10" aria-labelledby="coverage-heading">
-        <h2 id="coverage-heading" className="text-xl font-semibold">
+        <h2 id="coverage-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
           What this estimate covers
         </h2>
-        <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-4">
+        <ul className="mt-5 flex flex-wrap gap-2.5">
           {[
             filingStatus,
             "W-2 wages",
             "Taxable interest",
             "Standard deduction",
           ].map((item) => (
-            <li key={item} className="flex items-center gap-2 text-sm">
+            <li
+              key={item}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-medium text-ink-secondary"
+            >
               <CheckCircle
-                size={20}
-                className="shrink-0 text-primary"
+                size={18}
+                weight="fill"
+                className="shrink-0 text-success"
                 aria-hidden="true"
               />
               {item}
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex items-start gap-3 rounded-[10px] bg-primary-soft p-4">
+        <div className="mt-6 flex items-start gap-3 rounded-[12px] bg-primary-soft p-4">
           <Info
             size={20}
             className="mt-0.5 shrink-0 text-primary"
@@ -387,7 +391,7 @@ export function SummaryStep() {
         className="mt-10 border-t border-border pt-8"
         aria-labelledby="assumptions-heading"
       >
-        <h2 id="assumptions-heading" className="text-xl font-semibold">
+        <h2 id="assumptions-heading" className="font-display text-xl font-bold tracking-[-0.01em]">
           Calculation assumptions
         </h2>
         <ul className="mt-5 grid gap-x-8 gap-y-4 text-sm leading-6 text-ink-secondary sm:grid-cols-2">

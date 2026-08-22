@@ -132,7 +132,7 @@ export function ReturnShell({ children }: { children: ReactNode }) {
         Skip to return content
       </a>
 
-      <header className="no-print sticky top-0 z-40 flex h-[72px] items-center justify-between gap-3 border-b border-border bg-background/95 px-5 backdrop-blur-sm sm:px-8">
+      <header className="no-print sticky top-0 z-40 flex h-[72px] items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-5 backdrop-blur-md sm:px-8">
         <Brand />
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <SaveState />
@@ -223,14 +223,14 @@ export function ReturnShell({ children }: { children: ReactNode }) {
         </section>
       ) : null}
 
-      <div className="no-print border-b border-border px-5 py-3 min-[1100px]:hidden">
-        <div className="mb-2 flex items-center justify-between text-xs font-medium text-ink-secondary">
+      <div className="no-print border-b border-border/70 px-5 py-3 min-[1100px]:hidden">
+        <div className="mb-2 flex items-center justify-between text-xs font-semibold text-ink-secondary">
           <span>
             Step {currentIndex + 1} of {RETURN_STEPS.length}
           </span>
           <span>{RETURN_STEPS[currentIndex]?.label}</span>
         </div>
-        <nav aria-label="Return progress" className="flex justify-between gap-1">
+        <nav aria-label="Return progress" className="flex justify-between gap-1.5">
           {RETURN_STEPS.map((step) => {
             const active = step.id === currentStep;
             return (
@@ -238,10 +238,10 @@ export function ReturnShell({ children }: { children: ReactNode }) {
                 key={step.id}
                 href={`/return/${step.id}`}
                 aria-current={active ? "step" : undefined}
-                className={`flex min-h-11 flex-1 items-center justify-center rounded-lg px-1 text-xs font-medium outline-none focus-visible:ring-4 focus-visible:ring-focus-ring ${
+                className={`flex min-h-11 flex-1 items-center justify-center rounded-full px-1 text-xs font-semibold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-focus-ring ${
                   active
-                    ? "bg-primary-soft text-primary"
-                    : "text-ink-tertiary"
+                    ? "bg-primary text-on-primary"
+                    : "bg-surface-strong text-ink-tertiary hover:text-ink"
                 }`}
               >
                 {step.shortLabel}
@@ -254,9 +254,9 @@ export function ReturnShell({ children }: { children: ReactNode }) {
       <div className="min-[1100px]:grid min-[1100px]:min-h-[calc(100dvh-72px)] min-[1100px]:grid-cols-[220px_minmax(0,1fr)_420px] 2xl:grid-cols-[220px_minmax(0,1fr)_460px]">
         <nav
           aria-label="Return steps"
-          className="no-print hidden border-r border-border bg-background px-5 py-8 min-[1100px]:block"
+          className="no-print hidden border-r border-border/70 bg-background px-4 py-8 min-[1100px]:block"
         >
-          <ol className="sticky top-[104px] space-y-2">
+          <ol className="sticky top-[104px] space-y-1.5">
             {RETURN_STEPS.map((step, index) => {
               const active = step.id === currentStep;
               return (
@@ -264,17 +264,17 @@ export function ReturnShell({ children }: { children: ReactNode }) {
                   <Link
                     href={`/return/${step.id}`}
                     aria-current={active ? "step" : undefined}
-                    className={`flex min-h-12 items-center gap-3 rounded-[10px] px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-focus-ring ${
+                    className={`flex min-h-12 items-center gap-3 rounded-full px-3.5 text-sm font-semibold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-focus-ring ${
                       active
-                        ? "bg-primary-soft text-primary"
-                        : "text-ink-secondary hover:bg-surface hover:text-ink"
+                        ? "bg-primary text-on-primary shadow-[var(--shadow-primary-strong)] dark:shadow-none"
+                        : "text-ink-secondary hover:bg-surface-strong hover:text-ink"
                     }`}
                   >
                     <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-xs ${
+                      className={`flex size-6 items-center justify-center rounded-full text-xs tabular-nums ${
                         active
-                          ? "border-primary bg-primary text-on-primary"
-                          : "border-border-strong text-ink-tertiary"
+                          ? "bg-on-primary text-primary"
+                          : "border border-border-strong bg-surface text-ink-tertiary"
                       }`}
                       aria-hidden="true"
                     >
@@ -297,14 +297,14 @@ export function ReturnShell({ children }: { children: ReactNode }) {
           <fieldset disabled={!canWrite} className="contents">
             {children}
             {currentStep === "documents" || currentStep === "income" ? null : (
-              <div className="no-print mt-12 border-t border-border pt-8 min-[1100px]:hidden">
+              <div className="no-print mt-12 border-t border-border/70 pt-8 min-[1100px]:hidden">
                 <AgentPanel titleId="agent-title-mobile" />
               </div>
             )}
           </fieldset>
         </main>
 
-        <div className="no-print hidden border-l border-border bg-surface min-[1100px]:block">
+        <div className="no-print hidden border-l border-border/70 bg-surface min-[1100px]:block">
           <div className="sticky top-[72px] max-h-[calc(100dvh-72px)] overflow-y-auto">
             <fieldset disabled={!canWrite} className="contents">
               <AgentPanel titleId="agent-title-desktop" />

@@ -28,7 +28,7 @@ type BasicsErrors = Partial<Record<BasicsField, string>>;
 type BooleanAnswer = boolean | null;
 
 const inputClassName =
-  "min-h-12 w-full rounded-[10px] border border-border-strong bg-background px-4 text-base text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
+  "min-h-12 w-full rounded-[12px] border border-border-strong bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-ink-tertiary hover:border-primary focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring aria-[invalid=true]:border-danger";
 
 interface YesNoQuestionProps {
   name: keyof ScopeAnswers;
@@ -70,7 +70,7 @@ function YesNoQuestion({
             aria-describedby={`${helperId}${error ? ` ${errorId}` : ""}`}
             onChange={() => onChange(true)}
           />
-          <span className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border-strong bg-background px-4 font-medium text-ink transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:text-primary peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
+          <span className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-4 font-semibold text-ink transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:text-primary peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
             {value === true ? (
               <CheckIcon size={18} weight="bold" aria-hidden="true" />
             ) : (
@@ -89,7 +89,7 @@ function YesNoQuestion({
             aria-describedby={`${helperId}${error ? ` ${errorId}` : ""}`}
             onChange={() => onChange(false)}
           />
-          <span className="flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-border-strong bg-background px-4 font-medium text-ink transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:text-primary peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
+          <span className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-4 font-semibold text-ink transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:text-primary peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
             {value === false ? (
               <CheckIcon size={18} weight="bold" aria-hidden="true" />
             ) : (
@@ -275,17 +275,17 @@ function BasicsStepForm({
       onSubmit={handleSubmit}
     >
       <header className="space-y-3">
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
           Tell us about this return
         </h1>
-        <p className="max-w-[68ch] text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
+        <p className="max-w-[62ch] text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
           These answers set the right 2025 standard deduction and keep the
           calculation inside the alpha&apos;s supported scope.
         </p>
       </header>
 
       <fieldset className="space-y-4">
-        <legend className="text-xl font-semibold text-ink">Filing status</legend>
+        <legend className="font-display text-xl font-bold tracking-[-0.01em] text-ink">Filing status</legend>
         <p id="filing-status-helper" className="text-sm leading-6 text-ink-secondary">
           Zenzei currently supports only Single and Married Filing Jointly.
           Head of Household, Married Filing Separately, and Qualifying
@@ -307,7 +307,7 @@ function BasicsStepForm({
                 setSubmitError(null);
               }}
             />
-            <span className="flex min-h-20 flex-col justify-center rounded-[14px] border border-border-strong bg-background px-5 py-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
+            <span className="flex min-h-20 flex-col justify-center rounded-[18px] border-[1.5px] border-border-strong bg-surface px-5 py-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
               <span className="flex items-center justify-between gap-3 font-semibold text-ink">
                 <span>Single</span>
                 {filingStatus === "single" ? (
@@ -338,7 +338,7 @@ function BasicsStepForm({
                 setSubmitError(null);
               }}
             />
-            <span className="flex min-h-20 flex-col justify-center rounded-[14px] border border-border-strong bg-background px-5 py-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
+            <span className="flex min-h-20 flex-col justify-center rounded-[18px] border-[1.5px] border-border-strong bg-surface px-5 py-4 transition-colors hover:border-primary peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:ring-4 peer-focus-visible:ring-focus-ring">
               <span className="flex items-center justify-between gap-3 font-semibold text-ink">
                 <span>Married Filing Jointly</span>
                 {filingStatus === "married_filing_jointly" ? (
@@ -365,7 +365,7 @@ function BasicsStepForm({
 
       <section aria-labelledby="names-heading" className="space-y-5 border-t border-border pt-8">
         <div className="space-y-2">
-          <h2 id="names-heading" className="text-xl font-semibold text-ink">
+          <h2 id="names-heading" className="font-display text-xl font-bold tracking-[-0.01em] text-ink">
             Names on the return
           </h2>
           <div className="flex max-w-[68ch] gap-2 text-sm leading-6 text-ink-secondary">
@@ -434,7 +434,7 @@ function BasicsStepForm({
 
       <section aria-labelledby="scope-heading" className="space-y-8 border-t border-border pt-8">
         <div className="space-y-2">
-          <h2 id="scope-heading" className="text-xl font-semibold text-ink">
+          <h2 id="scope-heading" className="font-display text-xl font-bold tracking-[-0.01em] text-ink">
             A few scope checks
           </h2>
           <p className="max-w-[68ch] text-sm leading-6 text-ink-secondary">
@@ -491,7 +491,7 @@ function BasicsStepForm({
         ) : null}
         <button
           type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-medium text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary shadow-[var(--shadow-primary-strong)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-none sm:w-auto"
           disabled={isSaving}
         >
           {isSaving ? "Saving" : "Continue to Income"}
@@ -512,7 +512,7 @@ export function BasicsStep() {
         aria-busy="true"
         aria-live="polite"
       >
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
           Tell us about this return
         </h1>
         <p className="text-base text-ink-secondary">Loading your saved answers.</p>

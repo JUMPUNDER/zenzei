@@ -5,6 +5,7 @@ import {
   FileTextIcon,
   InfoIcon,
   ListChecksIcon,
+  SparkleIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import Image from "next/image";
@@ -121,17 +122,18 @@ function ProposalCard({
   }
 
   return (
-    <section className="rounded-[14px] border border-border bg-background p-5">
+    <section className="rounded-[18px] border border-border/70 bg-background p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium tracking-wide text-primary uppercase">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-[13px] font-semibold text-warning">
+            <SparkleIcon size={12} weight="fill" aria-hidden="true" />
             Suggested from {sourceNames.join(", ") || "a source document"}
           </p>
-          <h3 className="mt-2 text-lg font-semibold tracking-[-0.015em] text-ink">
+          <h3 className="mt-2.5 font-display text-lg font-bold tracking-[-0.01em] text-ink">
             {proposal.title}
           </h3>
         </div>
-        <span className="money text-sm font-medium text-ink-secondary">
+        <span className="money shrink-0 rounded-full bg-primary-soft px-2.5 py-1 text-sm font-bold text-primary">
           {Math.round(proposal.confidence * 100)}%
           <span className="sr-only"> confidence</span>
         </span>
@@ -220,17 +222,17 @@ export function AgentPanel({ titleId = "agent-title" }: { titleId?: string }) {
   return (
     <aside aria-labelledby={titleId} className="bg-surface p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-primary-soft">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft shadow-[var(--shadow-primary)] dark:shadow-none">
           <Image
             src="/brand/zenzei-mark.png"
             alt=""
             width={28}
             height={28}
-            className="h-7 w-7 object-contain"
+            className="size-7 object-contain"
           />
         </div>
         <div>
-          <h2 id={titleId} className="font-semibold text-ink">
+          <h2 id={titleId} className="font-display text-lg font-bold tracking-[-0.01em] text-ink">
             Return assistant
           </h2>
           <p className="text-sm text-ink-secondary">Rules you can inspect</p>
@@ -243,7 +245,7 @@ export function AgentPanel({ titleId = "agent-title" }: { titleId?: string }) {
           role="status"
           aria-live="polite"
           tabIndex={-1}
-          className="mt-6 rounded-[10px] bg-primary-soft p-4 text-sm leading-6 text-ink outline-none focus-visible:ring-4 focus-visible:ring-focus-ring"
+          className="mt-6 rounded-[14px] bg-primary-soft p-4 text-sm leading-6 text-ink outline-none focus-visible:ring-4 focus-visible:ring-focus-ring"
         >
           {resolutionNotice.message}
         </div>

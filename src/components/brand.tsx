@@ -11,21 +11,25 @@ export function Brand({
   return (
     <Link
       href="/"
-      className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-xl font-semibold tracking-[-0.025em] outline-none focus-visible:ring-4 focus-visible:ring-focus-ring ${
+      className={`inline-flex min-h-11 items-center gap-2.5 rounded-full outline-none focus-visible:ring-4 focus-visible:ring-focus-ring ${
         tone === "primary" ? "text-primary" : "text-ink"
       }`}
       aria-label="Zenzei home"
     >
       {withMark ? (
-        <Image
-          src="/brand/zenzei-mark.png"
-          alt=""
-          width={28}
-          height={28}
-          className="h-7 w-7 object-contain"
-        />
+        <span className="flex size-8 items-center justify-center rounded-full bg-primary-soft">
+          <Image
+            src="/brand/zenzei-mark.png"
+            alt=""
+            width={24}
+            height={24}
+            className="size-6 object-contain"
+          />
+        </span>
       ) : null}
-      <span>Zenzei</span>
+      <span className="font-display text-[22px] font-bold tracking-[-0.02em]">
+        Zenzei
+      </span>
     </Link>
   );
 }

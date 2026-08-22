@@ -14,7 +14,7 @@ Zenzei is the first usable layer of an agentic tax system that can eventually co
 
 ## Brand Personality
 
-Calm, precise, and quietly intelligent. Zenzei should feel slightly warm and future-forward without becoming chatty, bureaucratic, clinical, or theatrical. The product speaks plainly, reduces uncertainty, and treats tax work as a guided collaboration.
+Warm, confident, and quietly playful — a younger consumer fintech voice in the spirit of modern apps people actually enjoy opening. Zenzei pairs a friendly cream-and-violet visual world with plain, honest language about tax work. It stays trustworthy and precise under the warmth: no hype, no urgency, no theatrics. The product speaks plainly, reduces uncertainty, and treats tax work as a guided collaboration between a person and a legible agent.
 
 ## Anti-references
 

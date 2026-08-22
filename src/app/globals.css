@@ -13,66 +13,101 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
   --color-focus-ring: var(--focus-ring);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * Zenzei art direction: warm-playful consumer fintech.
+ * Cream canvas, violet primary, pastel support colors, generous pills.
+ * The workspace stays legible; warmth comes from the canvas and accents,
+ * never from the data itself.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --surface: oklch(0.985 0.004 230);
-  --surface-strong: oklch(0.965 0.012 235);
-  --ink: oklch(0.18 0.025 255);
-  --ink-secondary: oklch(0.42 0.025 250);
-  --ink-tertiary: oklch(0.52 0.02 245);
-  --border: oklch(0.9 0.012 235);
-  --border-strong: oklch(0.82 0.025 240);
-  --primary: oklch(0.54 0.2 255);
-  --primary-hover: oklch(0.49 0.195 255);
-  --primary-soft: oklch(0.965 0.025 250);
-  --on-primary: oklch(0.99 0.004 230);
-  --success: oklch(0.5 0.145 150);
-  --success-soft: oklch(0.97 0.028 150);
-  --warning: oklch(0.54 0.13 75);
-  --warning-soft: oklch(0.97 0.035 75);
-  --danger: oklch(0.52 0.18 25);
-  --danger-soft: oklch(0.97 0.03 25);
-  --focus-ring: oklch(0.38 0.15 255);
+  --background: oklch(0.973 0.014 85);
+  --surface: oklch(0.995 0.005 88);
+  --surface-strong: oklch(0.952 0.022 85);
+  --ink: oklch(0.24 0.032 300);
+  --ink-secondary: oklch(0.42 0.038 298);
+  --ink-tertiary: oklch(0.52 0.032 296);
+  --border: oklch(0.908 0.022 86);
+  --border-strong: oklch(0.838 0.038 86);
+  --primary: oklch(0.52 0.21 289);
+  --primary-hover: oklch(0.455 0.205 289);
+  --primary-soft: oklch(0.935 0.042 290);
+  --on-primary: oklch(0.985 0.008 90);
+  --highlight: oklch(0.44 0.095 243);
+  --highlight-soft: oklch(0.925 0.037 240);
+  --success: oklch(0.5 0.125 163);
+  --success-soft: oklch(0.952 0.048 165);
+  --warning: oklch(0.54 0.13 62);
+  --warning-soft: oklch(0.962 0.048 72);
+  --danger: oklch(0.54 0.19 27);
+  --danger-soft: oklch(0.958 0.032 30);
+  --on-danger: oklch(0.985 0.008 90);
+  --focus-ring: oklch(0.44 0.19 289);
+  --field-primary: radial-gradient(
+    circle at center,
+    oklch(0.935 0.042 290 / 0.9),
+    transparent 68%
+  );
+  --field-warning: radial-gradient(
+    circle at center,
+    oklch(0.962 0.048 72 / 0.85),
+    transparent 68%
+  );
+  --field-highlight: radial-gradient(
+    circle at center,
+    oklch(0.925 0.037 240 / 0.8),
+    transparent 68%
+  );
+  --shadow-floating:
+    0 2px 8px oklch(0.3 0.05 295 / 0.08),
+    0 10px 8px -6px oklch(0.3 0.05 295 / 0.1);
+  --shadow-primary: 0 2px 8px oklch(0.52 0.21 289 / 0.18);
+  --shadow-primary-strong: 0 2px 8px oklch(0.52 0.21 289 / 0.28);
+  --shadow-primary-hover: 0 3px 8px oklch(0.455 0.205 289 / 0.32);
+  --shadow-selected: 0 1px 4px oklch(0.52 0.21 289 / 0.14);
+  --shadow-highlight: 0 2px 8px oklch(0.44 0.095 243 / 0.18);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: oklch(0.13 0.014 255);
-    --surface: oklch(0.17 0.018 255);
-    --surface-strong: oklch(0.21 0.022 255);
-    --ink: oklch(0.95 0.006 235);
-    --ink-secondary: oklch(0.76 0.02 240);
-    --ink-tertiary: oklch(0.66 0.02 240);
-    --border: oklch(0.29 0.022 250);
-    --border-strong: oklch(0.39 0.035 250);
-    --primary: oklch(0.7 0.16 250);
-    --primary-hover: oklch(0.75 0.145 248);
-    --primary-soft: oklch(0.22 0.055 250);
-    --on-primary: oklch(0.13 0.014 255);
-    --success: oklch(0.72 0.13 150);
-    --success-soft: oklch(0.21 0.04 150);
-    --warning: oklch(0.78 0.12 75);
-    --warning-soft: oklch(0.23 0.04 75);
-    --danger: oklch(0.72 0.15 25);
-    --danger-soft: oklch(0.23 0.045 25);
-    --focus-ring: oklch(0.84 0.1 250);
+    --background: oklch(0.168 0.02 300);
+    --surface: oklch(0.215 0.026 298);
+    --surface-strong: oklch(0.256 0.03 296);
+    --ink: oklch(0.942 0.016 88);
+    --ink-secondary: oklch(0.78 0.032 88);
+    --ink-tertiary: oklch(0.66 0.032 86);
+    --border: oklch(0.31 0.032 294);
+    --border-strong: oklch(0.41 0.048 292);
+    --primary: oklch(0.74 0.15 292);
+    --primary-hover: oklch(0.79 0.128 292);
+    --primary-soft: oklch(0.27 0.065 292);
+    --on-primary: oklch(0.18 0.05 295);
+    --highlight: oklch(0.78 0.085 240);
+    --highlight-soft: oklch(0.28 0.052 245);
+    --success: oklch(0.76 0.115 165);
+    --success-soft: oklch(0.27 0.052 165);
+    --warning: oklch(0.79 0.105 70);
+    --warning-soft: oklch(0.28 0.058 68);
+    --danger: oklch(0.72 0.145 22);
+    --danger-soft: oklch(0.28 0.062 22);
+    --on-danger: oklch(0.18 0.05 295);
+    --focus-ring: oklch(0.84 0.1 292);
     color-scheme: dark;
-  }
-
-  .landing-hero-photo {
-    display: none;
   }
 }
 
@@ -127,16 +162,12 @@ li {
 }
 
 ::selection {
-  background: var(--primary-soft);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .money {
   font-variant-numeric: tabular-nums lining-nums;
-}
-
-.landing-hero-photo {
-  mask-image: linear-gradient(to right, transparent 0%, black 13%, black 100%);
 }
 
 .skip-link {
@@ -184,16 +215,18 @@ li {
     --ink-tertiary: oklch(0.42 0 0);
     --border: oklch(0.82 0 0);
     --border-strong: oklch(0.65 0 0);
-    --primary: oklch(0.34 0.12 255);
-    --primary-hover: oklch(0.28 0.1 255);
-    --primary-soft: oklch(0.95 0.02 255);
+    --primary: oklch(0.4 0.17 289);
+    --primary-hover: oklch(0.34 0.15 289);
+    --primary-soft: oklch(0.95 0.02 290);
     --on-primary: white;
-    --success: oklch(0.34 0.1 150);
-    --success-soft: oklch(0.95 0.02 150);
-    --warning: oklch(0.36 0.08 75);
-    --warning-soft: oklch(0.95 0.02 75);
-    --danger: oklch(0.34 0.12 25);
-    --danger-soft: oklch(0.95 0.02 25);
+    --highlight: oklch(0.32 0.07 245);
+    --highlight-soft: oklch(0.95 0.015 240);
+    --success: oklch(0.36 0.1 160);
+    --success-soft: oklch(0.96 0.02 160);
+    --warning: oklch(0.38 0.08 60);
+    --warning-soft: oklch(0.96 0.02 65);
+    --danger: oklch(0.38 0.15 27);
+    --danger-soft: oklch(0.96 0.015 27);
     --focus-ring: black;
   }
 

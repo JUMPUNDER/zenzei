@@ -41,7 +41,7 @@ type RemovalState =
   | null;
 
 const secondaryButtonClassName =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-background px-5 font-medium text-ink transition-colors hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-primary hover:bg-background focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
 const rowActionClassName =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-strong hover:text-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px";
 const removeActionClassName =
@@ -78,8 +78,8 @@ function EmptyIncomeState({
   explanation: string;
 }) {
   return (
-    <div className="flex flex-col items-start gap-4 rounded-[14px] bg-surface p-6 sm:flex-row sm:items-center">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-primary-soft text-primary">
+    <div className="flex flex-col items-start gap-4 rounded-[18px] bg-surface p-6 sm:flex-row sm:items-center">
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
         {icon === "w2" ? (
           <BriefcaseIcon size={24} weight="regular" aria-hidden="true" />
         ) : (
@@ -122,7 +122,7 @@ function RowActions({
 
   if (isConfirming) {
     return (
-      <div className="mt-4 flex flex-col gap-3 rounded-[10px] bg-danger-soft p-4 sm:basis-full sm:flex-row sm:items-center">
+      <div className="mt-4 flex flex-col gap-3 rounded-[12px] bg-danger-soft p-4 sm:basis-full sm:flex-row sm:items-center">
         <p className="text-sm leading-6 text-ink sm:mr-auto">
           Remove {label}? This change will be recorded in return history.
         </p>
@@ -330,7 +330,7 @@ export function IncomeStep() {
         aria-busy="true"
         aria-live="polite"
       >
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
           Add your income
         </h1>
         <p className="text-base text-ink-secondary">
@@ -459,10 +459,10 @@ export function IncomeStep() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-10">
       <header className="space-y-3">
-        <h1 className="text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
           Add your income
         </h1>
-        <p className="max-w-[68ch] text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
+        <p className="max-w-[62ch] text-pretty text-base leading-7 text-ink-secondary sm:text-lg">
           Enter each 2025 W-2 and taxable interest source. You can do this
           manually even if you have not uploaded documents.
         </p>
@@ -511,7 +511,7 @@ export function IncomeStep() {
             <h2
               id="w2-heading"
               tabIndex={-1}
-              className="text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink outline-none sm:text-[32px]"
+              className="font-display text-[28px] font-bold leading-[1.12] tracking-[-0.02em] text-ink outline-none sm:text-[32px]"
             >
               W-2 wages
             </h2>
@@ -595,7 +595,7 @@ export function IncomeStep() {
             <h2
               id="interest-heading"
               tabIndex={-1}
-              className="text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink outline-none sm:text-[32px]"
+              className="font-display text-[28px] font-bold leading-[1.12] tracking-[-0.02em] text-ink outline-none sm:text-[32px]"
             >
               Taxable interest
             </h2>
@@ -693,7 +693,7 @@ export function IncomeStep() {
         </Link>
         <Link
           href="/return/review"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-medium text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary shadow-[var(--shadow-primary-strong)] transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px dark:shadow-none"
         >
           Continue to Review
           <ArrowRightIcon size={20} weight="regular" aria-hidden="true" />

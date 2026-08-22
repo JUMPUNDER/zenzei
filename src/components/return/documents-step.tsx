@@ -223,7 +223,7 @@ function SavedDocumentRow({
   return (
     <li className="py-5 first:pt-0 last:pb-0">
       <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-surface-strong text-ink-secondary">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
           <DocumentFileIcon document={document} />
         </span>
 
@@ -239,7 +239,7 @@ function SavedDocumentRow({
           </div>
 
           {needsResolution ? (
-            <div className="mt-4 rounded-[10px] bg-warning-soft p-4">
+            <div className="mt-4 rounded-[12px] bg-warning-soft p-4">
               <p className="text-sm leading-6 text-ink-secondary">
                 Tell Zenzei how you handled this document so review can
                 continue.
@@ -249,7 +249,7 @@ function SavedDocumentRow({
                   type="button"
                   onClick={() => onResolve("entered_manually")}
                   aria-label={`Mark ${document.fileName} as entered manually`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-4 text-sm font-medium text-on-primary outline-none hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-on-primary outline-none hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring"
                 >
                   Entered manually
                 </button>
@@ -257,7 +257,7 @@ function SavedDocumentRow({
                   type="button"
                   onClick={() => onResolve("not_tax_document")}
                   aria-label={`Mark ${document.fileName} as not needed for this return`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-background px-4 text-sm font-medium text-ink outline-none hover:bg-surface focus-visible:ring-4 focus-visible:ring-focus-ring"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-border-strong bg-surface px-4 text-sm font-semibold text-ink outline-none hover:border-primary hover:bg-background focus-visible:ring-4 focus-visible:ring-focus-ring"
                 >
                   Not needed
                 </button>
@@ -496,10 +496,10 @@ export function DocumentsStep() {
       </p>
 
       <header>
-        <h1 className="text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[44px]">
+        <h1 className="font-display text-balance text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-[46px]">
           Add your tax documents
         </h1>
-        <p className="mt-4 max-w-[68ch] text-base leading-7 text-ink-secondary sm:text-lg">
+        <p className="mt-4 max-w-[62ch] text-base leading-7 text-ink-secondary sm:text-lg">
           Add W-2s, interest statements, or payslips. Zenzei can read TXT and CSV exports on this device; PDFs and images stay attached for manual review.
         </p>
       </header>
@@ -510,7 +510,7 @@ export function DocumentsStep() {
         </label>
         <select
           id="document-owner"
-          className="mt-2 min-h-12 w-full rounded-[10px] border border-border-strong bg-background px-4 text-base text-ink outline-none transition-colors duration-180 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring"
+          className="mt-2 min-h-12 w-full rounded-[12px] border border-border-strong bg-surface px-4 text-base text-ink outline-none transition-colors duration-150 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-focus-ring"
           value={effectiveOwner}
           onChange={(event) => setSelectedOwner(event.target.value as PersonRole)}
           disabled={isProcessing}
@@ -540,10 +540,10 @@ export function DocumentsStep() {
         </h2>
 
         <label
-          className={`relative flex min-h-64 w-full flex-col items-center justify-center rounded-[14px] border border-dashed p-8 text-center outline-none transition-colors duration-180 focus-within:ring-4 focus-within:ring-focus-ring sm:min-h-[280px] sm:p-10 ${
+          className={`relative flex min-h-64 w-full flex-col items-center justify-center rounded-[22px] border-[1.5px] border-dashed p-8 text-center outline-none transition-[background-color,border-color,transform] duration-150 focus-within:ring-4 focus-within:ring-focus-ring sm:min-h-[280px] sm:p-10 ${
             isDragging
-              ? "border-primary bg-primary-soft"
-              : "border-primary bg-surface hover:bg-primary-soft"
+              ? "-translate-y-0.5 border-primary bg-primary-soft"
+              : "border-border-strong bg-surface hover:-translate-y-0.5 hover:border-primary hover:bg-background"
           } ${canChooseFiles ? "cursor-pointer" : "cursor-not-allowed opacity-70"}`}
           onDragEnter={handleDragEnter}
           onDragOver={handleDragOver}
@@ -561,7 +561,7 @@ export function DocumentsStep() {
             aria-describedby="document-file-limits"
           />
 
-          <span className="flex size-16 items-center justify-center rounded-[14px] bg-primary-soft text-primary">
+          <span className="flex size-16 items-center justify-center rounded-full bg-primary-soft text-primary shadow-[var(--shadow-primary)] dark:shadow-none">
             {isProcessing ? (
               <SpinnerGap
                 aria-hidden="true"
@@ -570,18 +570,18 @@ export function DocumentsStep() {
                 weight="regular"
               />
             ) : (
-              <UploadSimple aria-hidden="true" size={32} weight="regular" />
+              <UploadSimple aria-hidden="true" size={32} weight="bold" />
             )}
           </span>
 
-          <p className="mt-5 text-xl font-semibold leading-7 text-ink">
+          <p className="mt-5 font-display text-xl font-bold tracking-[-0.01em] text-ink">
             {isProcessing
               ? "Checking your documents"
               : isDragging
                 ? "Drop files to process them"
                 : "Drop files here"}
           </p>
-          <p className="mt-2 text-base text-primary">
+          <p className="mt-2 text-base font-semibold text-primary">
             {isProcessing ? "This stays on your device" : "or choose files"}
           </p>
           <p id="document-file-limits" className="mt-4 text-sm leading-6 text-ink-secondary">
@@ -597,7 +597,7 @@ export function DocumentsStep() {
           </p>
           <button
             type="button"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-border-strong bg-background px-5 text-sm font-medium text-ink outline-none transition-[background-color,border-color,opacity,transform] duration-180 hover:border-primary hover:bg-surface focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-45"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-5 text-[15px] font-semibold text-ink outline-none transition-[background-color,border-color,opacity,transform] duration-150 hover:border-primary hover:bg-background focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px disabled:pointer-events-none disabled:opacity-45"
             onClick={() => void processFiles([createSampleW2File()])}
             disabled={!canChooseFiles}
           >
@@ -610,7 +610,7 @@ export function DocumentsStep() {
       {errorMessage ? (
         <div
           ref={errorRef}
-          className="mt-5 flex gap-3 rounded-[10px] bg-danger-soft p-4 text-sm leading-6 text-danger outline-none focus-visible:ring-4 focus-visible:ring-focus-ring"
+          className="mt-5 flex gap-3 rounded-[12px] bg-danger-soft p-4 text-sm leading-6 text-danger outline-none focus-visible:ring-4 focus-visible:ring-focus-ring"
           role="alert"
           tabIndex={-1}
         >
@@ -621,7 +621,7 @@ export function DocumentsStep() {
 
       {feedback ? (
         <div
-          className={`mt-5 flex gap-3 rounded-[10px] p-4 text-sm leading-6 ${
+          className={`mt-5 flex gap-3 rounded-[12px] p-4 text-sm leading-6 ${
             feedback.tone === "success"
               ? "bg-success-soft text-success"
               : "bg-warning-soft text-warning"
@@ -640,7 +640,7 @@ export function DocumentsStep() {
 
       <section className="mt-10" aria-labelledby="saved-documents-title">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="saved-documents-title" className="text-xl font-semibold tracking-[-0.01em] text-ink">
+          <h2 id="saved-documents-title" className="font-display text-xl font-bold tracking-[-0.01em] text-ink">
             Saved documents
           </h2>
           <p className="text-sm text-ink-secondary">
@@ -699,7 +699,7 @@ export function DocumentsStep() {
         </p>
         {isProcessing ? (
           <span
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-on-primary opacity-45"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary opacity-45"
             aria-disabled="true"
           >
             Continue to Basics
@@ -708,7 +708,7 @@ export function DocumentsStep() {
         ) : (
           <Link
             href="/return/basics"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-on-primary outline-none transition-[background-color,opacity,transform] duration-180 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-on-primary outline-none transition-[background-color,transform] duration-150 hover:bg-primary-hover focus-visible:ring-4 focus-visible:ring-focus-ring active:translate-y-px"
           >
             Continue to Basics
             <ArrowRight aria-hidden="true" size={20} weight="regular" />
